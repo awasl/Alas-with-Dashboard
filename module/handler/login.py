@@ -9,13 +9,14 @@ from uiautomator2.xpath import XPath, XPathSelector
 import module.config.server as server
 from module.base.timer import Timer
 from module.base.utils import color_similarity_2d, crop
+from module.gg_handler.gg_handler import GGHandler
 from module.handler.assets import *
 from module.logger import logger
 from module.map.assets import *
 from module.ui.assets import *
 from module.ui.page import page_campaign_menu
 from module.ui.ui import UI
-from module.gg_handler.gg_handler import GGHandler
+from module.ui_white.assets import RERUN_SELECT_CHECK
 
 
 class LoginHandler(UI):
@@ -75,7 +76,8 @@ class LoginHandler(UI):
                 continue
             if self.appear_then_click(LOGIN_ANNOUNCE_2, offset=(30, 30), interval=5):
                 continue
-            if self.appear(EVENT_LIST_CHECK, offset=(30, 30), interval=5):
+            if self.appear(EVENT_LIST_CHECK, offset=(30, 30), interval=5) \
+                    or self.appear(RERUN_SELECT_CHECK, offset=(30, 30), interval=5):
                 self.device.click(BACK_ARROW)
                 continue
             # Updates and maintenance
